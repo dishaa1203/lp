@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diffie-Hellman Key Exchange</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f5f5f5; /* light grey for contrast */
+        }
+
+        .container {
+            display: inline-block;
+            border: 2px solid #333; /* darker border */
+            background-color: #fff; /* white box */
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .section {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #e6e6e6; /* light background so it shows in Word */
+            border: 1px solid #999;
+        }
+
+        input {
+            width: 120px;
+            padding: 5px;
+            margin: 3px;
+            border: 1px solid #555;
+        }
+
+        button {
+            padding: 6px 12px;
+            margin-top: 10px;
+        }
+
+        .output {
+            text-align: left;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e6e6e6;
+            border: 1px solid #999;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Diffie-Hellman Key Exchange</h2>
+
+<div class="container">
+
+    <div class="section">
+        <b>Public Values</b><br>
+        P: <input type="number" id="p" value="23">
+        G: <input type="number" id="g" value="9">
+    </div>
+
+    <div class="section">
+        <b>Private Keys</b><br>
+        Alice (a): <input type="number" id="a" value="4">
+        Bob (b): <input type="number" id="b" value="3">
+    </div>
+
+    <button onclick="calculate()">Generate Keys</button>
+
+    <div class="output" id="output"></div>
+
+</div>
+
+<script>
+function modExp(base, exp, mod) {
+    let result = 1;
+    base = base % mod;
+
+    while (exp > 0) {
+        if (exp % 2 === 1)
+            result = (result * base) % mod;
+
+        base = (base * base) % mod;
+        exp = Math.floor(exp / 2);
+    }
+    return result;
+}
+
+function calculate() {
+    let p = parseInt(document.getElementById("p").value);
+    let g = parseInt(document.getElementById("g").value);
+    let a = parseInt(document.getElementById("a").value);
+    let b = parseInt(document.getElementById("b").value);
+
+    let x = (g ** a) % p;
+    let y = (g ** b) % p;
+
+    let ka = (y ** a) % p;
+    let kb = (x ** b) % p;
+
+    document.getElementById("output").innerHTML =
+        "<b>Public Values:</b> P = " + p + ", G = " + g + "<br><br>" +
+        "<b>Alice Public Key:</b> " + x + "<br>" +
+        "<b>Bob Public Key:</b> " + y + "<br><br>" +
+        "<b>Alice Secret Key:</b> " + ka + "<br>" +
+        "<b>Bob Secret Key:</b> " + kb + "<br><br>" +
+        "<b>Shared Secret Key:</b> " + ka;
+}
+</script>
+
+</body>
+</html>
